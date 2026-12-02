@@ -111,7 +111,11 @@ Use the v2 TypeScript packages above, not the v1 monolith (`@modelcontextprotoco
 
 Python and TypeScript moved past their GA releases to clear security advisories. C# is on its latest release, 2.3.0; no advisory has been published against any C# 2.x release, and the C# code printed in the book is unchanged on it. Samples get copied into real projects, so every sample is on a fixed release, even where it doesn't use the affected feature.
 
-- **Python `mcp`:** 2.0.0–2.1.x are affected by [GHSA-84m7-p3x7-pcfv](https://github.com/advisories/GHSA-84m7-p3x7-pcfv) (unbounded session accumulation in the Streamable HTTP transport), fixed in 2.2.0.
+- **Python `mcp`:** 2.0.0–2.1.x are affected by [GHSA-84m7-p3x7-pcfv](https://github.com/advisories/GHSA-84m7-p3x7-pcfv) (unbounded session accumulation in the Streamable HTTP transport), fixed in 2.2.0. Four advisories published in November 2026 affect the same releases and are also fixed in 2.2.0:
+  - [GHSA-qx49-fqc8-xw99](https://github.com/advisories/GHSA-qx49-fqc8-xw99): the OAuth client could send credentials to an authorization server the MCP server chose.
+  - [GHSA-w4fh-qvv9-3v23](https://github.com/advisories/GHSA-w4fh-qvv9-3v23): server bearer authentication accepted tokens issued for a different resource server.
+  - [GHSA-5h93-6whr-6q8j](https://github.com/advisories/GHSA-5h93-6whr-6q8j): the HTTP client transports followed cross-origin redirects with custom headers and bodies.
+  - [GHSA-rwrf-2pqf-9j8j](https://github.com/advisories/GHSA-rwrf-2pqf-9j8j): the client fetched server-chosen `$ref` URLs while validating tool results against output schemas.
 - **TypeScript:** fixed in 2.3.0.
   - `@modelcontextprotocol/server` 2.0.0–2.2.x has three advisories:
     - [GHSA-jm63-cq47-j5jp](https://github.com/advisories/GHSA-jm63-cq47-j5jp): a shared transport or server instance could deliver one HTTP client's messages to another.
@@ -119,6 +123,10 @@ Python and TypeScript moved past their GA releases to clear security advisories.
     - [GHSA-rvq5-wwqv-78pq](https://github.com/advisories/GHSA-rvq5-wwqv-78pq): bearer authentication accepted tokens issued for another service.
   - `@modelcontextprotocol/client` 2.0.0–2.2.x is affected by [GHSA-6prh-2h8m-c8cw](https://github.com/advisories/GHSA-6prh-2h8m-c8cw): it followed cross-origin redirects.
   - `@modelcontextprotocol/client` 2.0.0–2.1.x is also affected by [GHSA-6qxp-vccf-f47h](https://github.com/advisories/GHSA-6qxp-vccf-f47h): the OAuth client could send credentials to an authorization server the MCP server names.
+- **Transitive dependencies:** the lockfiles were refreshed on 2026-12-02 to pick up patched releases.
+  - Every Python lockfile has `opentelemetry-api` 1.45.3 ([GHSA-xcq7-p3pf-p88h](https://github.com/advisories/GHSA-xcq7-p3pf-p88h), [GHSA-mf5v-w3w3-f6cg](https://github.com/advisories/GHSA-mf5v-w3w3-f6cg)).
+  - The TypeScript lockfiles have `zod` 4.6.7 ([GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)) and `cross-spawn` 7.1.2 ([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), Windows only).
+  - `chapter01/http-server` (TypeScript) has `hono` 4.13.18 and `@hono/node-server` 1.19.19. Releases of `@hono/node-server` before 2.1.3 are still affected by [GHSA-rmxm-3fg6-px4f](https://github.com/advisories/GHSA-rmxm-3fg6-px4f), which is in `serveStatic`; the sample doesn't use it. The 2.x line needs `@modelcontextprotocol/node` 2.1.2, which requires the 2.4 TypeScript SDK.
 
 Since 2.3.0, a TypeScript `McpServer` serves one connection at a time, so a server object shared across HTTP requests or sessions now fails instead of serving them. The samples create a server per connection by passing a factory to `serveStdio` or `createMcpHandler`; do the same in code you copy from them.
 
