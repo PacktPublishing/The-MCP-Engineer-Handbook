@@ -135,7 +135,7 @@ A resume has three possible outcomes, and you can see each of them:
 
 The server hooks and `RoutingName` are marked experimental (`MCPEXP002`), so the two extension files suppress that diagnostic. The SDK's own Tasks extension package is built on the same hooks.
 
-This is why the sample pins `ModelContextProtocol` **2.4.0** while the chapter samples pin 2.3.0: from 2.4.0 a custom request handler receives a `RequestContext`, and `events/stream` needs it to write to its own response stream.
+This is why the sample needs `ModelContextProtocol` **2.4.0** or later (the book's chapters were written against 2.3.0; the chapter samples now pin 2.4.0 as well): from 2.4.0 a custom request handler receives a `RequestContext`, and `events/stream` needs it to write to its own response stream.
 
 ## What is implemented, and what is not
 
