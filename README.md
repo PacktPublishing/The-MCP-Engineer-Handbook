@@ -43,6 +43,7 @@ chapterNN/<sample-name>/
   python/      uv: uv run python <script>.py
   typescript/  Node, ESM: npm ci && npm run build && npm start
 templates/     walking skeletons (hello-server, hello-client) in all three languages
+bonus/         samples for things that changed after the book was released
 ```
 
 ## Samples
@@ -79,6 +80,14 @@ Chapters 4, 8, 11 and 13 have no samples: they cover transports, architectures, 
 | `chapter12/channel-pattern/` | §12.4 (and the §12.2 harness miniature) | C# (canonical: server, chat surface and harness) |
 | `templates/hello-server/`, `templates/hello-client/` | — | toolchain skeletons, not referenced by the book |
 
+## Bonus content
+
+These samples are not in the book. They cover parts of MCP that changed after it was released on October 30, 2026.
+
+| Sample | What it covers | Languages |
+|---|---|---|
+| `bonus/events/` | The Events extension (Beta since 2026-11-20): an agent that sleeps until an event, a sub-agent per event, user notifications, a suspended thread that catches up from its cursor, and how to add an extension to an SDK that does not ship it yet | C# |
+
 ## SDK versions
 
 Versions are pinned exactly, and every project was rebuilt and smoke-tested on these pins on 2026-10-21.
@@ -91,6 +100,7 @@ Versions are pinned exactly, and every project was rebuilt and smoke-tested on t
 
 Exceptions and extras:
 - C# projects that reference Microsoft.Extensions.AI packages directly pin 10.11.0, the version `ModelContextProtocol` 2.3.0 depends on (an older direct pin fails restore with NU1605).
+- `bonus/events` pins `ModelContextProtocol` 2.4.0, the first version whose custom request handlers can write to their own response stream. Its README has the details.
 - `chapter01/http-server` (TypeScript) uses `@modelcontextprotocol/node` 2.1.1 for the Node HTTP adapter.
 - `chapter07/health-dashboard` pins `@modelcontextprotocol/ext-apps` 2.0.3.
 - `chapter12/agent-as-mcp` pins Microsoft Agent Framework to a git commit, because the latest release on PyPI still requires the v1 `mcp` package. Its README has the details.
