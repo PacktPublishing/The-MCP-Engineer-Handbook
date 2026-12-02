@@ -34,6 +34,10 @@ A few samples call a hosted model and need an API key. Their READMEs say which a
 
    Add the server with **Add Servers** > **Add manually**, using the same command you'd run it with, then open the server's **Settings** and set **Protocol Era** to **Auto** before you connect. The Inspector defaults to the legacy 2025-11-25 handshake, so without this step you won't see the 2026-07-28 protocol the samples are written for.
 
+## Working with a coding agent
+
+If a coding agent writes your MCP code, point it at [`AGENTS.md`](AGENTS.md) first. Most MCP code on the public web predates the 2026-07-28 revision and the v2 SDKs, so an agent working from memory tends to produce v1-era code: the old handshake, `FastMCP`, `server.tool(...)`. `AGENTS.md` lists those traps next to the current form and a working sample for each, and its first sections can be copied into your own project. Agents that read `AGENTS.md` or `CLAUDE.md` pick it up on their own when they work in this repository.
+
 ## Layout
 
 ```
@@ -43,7 +47,8 @@ chapterNN/<sample-name>/
   python/      uv: uv run python <script>.py
   typescript/  Node, ESM: npm ci && npm run build && npm start
 templates/     walking skeletons (hello-server, hello-client) in all three languages
-bonus/         samples for things that changed after the book was released
+bonus/         material added after the book was released
+AGENTS.md      what a coding agent needs to know before it writes MCP code for this revision
 ```
 
 ## Samples
@@ -82,11 +87,12 @@ Chapters 4, 8, 11 and 13 have no samples: they cover transports, architectures, 
 
 ## Bonus content
 
-These samples are not in the book. They cover parts of MCP that changed after it was released on October 30, 2026.
+These are not in the book. They cover parts of MCP that changed after it was released on October 30, 2026, and ways of working that the book's samples don't show.
 
 | Sample | What it covers | Languages |
 |---|---|---|
 | `bonus/events/` | The Events extension (Beta since 2026-11-20): an agent that sleeps until an event, a sub-agent per event, user notifications, a suspended thread that catches up from its cursor, and how to add an extension to an SDK that does not ship it yet | C# |
+| `bonus/tool-review/` | An agent skill that reviews a server's tools the way a model meets them, using the criteria from Chapters 2, 5 and 10. Comes with a deliberately flawed server to try it on and the same server after the review | Skill (any agent), C# fixture |
 
 ## SDK versions
 
