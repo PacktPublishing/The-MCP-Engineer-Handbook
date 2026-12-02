@@ -24,6 +24,7 @@
 
 import json
 import sys
+from typing import Annotated
 
 from mcp.server.mcpserver import Context, MCPServer
 from mcp_types import ElicitRequest, ElicitRequestFormParams, ElicitResult, InputRequiredResult
@@ -74,12 +75,11 @@ def _accepted_content(ctx: Context, key: str) -> dict | None:
 
 
 @server.tool(name="book_meeting")
-async def book_meeting(room: str, ctx: Context) -> str | InputRequiredResult:
-    """Books a meeting room. Elicits meeting details, then a final confirmation, before booking.
-
-    Args:
-        room: Room to book.
-    """
+async def book_meeting(
+    room: Annotated[str, Field(description="Room to book.")],
+    ctx: Context,
+) -> str | InputRequiredResult:
+    """Books a meeting room. Elicits meeting details, then a final confirmation, before booking."""
     if not _client_supports_form_elicitation(ctx):
         return _text("This tool needs a client that supports form elicitation.")
     state = _read_state(ctx.request_state)

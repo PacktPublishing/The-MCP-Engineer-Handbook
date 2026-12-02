@@ -5,8 +5,10 @@
 import asyncio
 import json
 import os
+from typing import Annotated
 
 from mcp.server import MCPServer
+from pydantic import Field
 
 server = MCPServer(name="report-server", version="0.1.0")
 
@@ -19,12 +21,10 @@ DELAY_SECONDS = float(os.environ.get("REPORT_DELAY_SECONDS", "3"))
 
 
 @server.tool()
-async def start_report(topic: str) -> str:
-    """Start generating a report. Returns immediately with an operation handle; the report completes a few seconds later.
-
-    Args:
-        topic: What the report should cover.
-    """
+async def start_report(
+    topic: Annotated[str, Field(description="What the report should cover.")],
+) -> str:
+    """Start generating a report. Returns immediately with an operation handle; the report completes a few seconds later."""
     global _counter
     _counter += 1
     operation_id = f"op-{_counter:03d}"
@@ -46,12 +46,10 @@ async def start_report(topic: str) -> str:
 # The parameter is camelCase so the tool contract on the wire is identical to the
 # C# and TypeScript ports.
 @server.tool()
-def get_report_result(operationId: str) -> str:
-    """Fetch the result of a previously started report. Returns status 'running' until it completes.
-
-    Args:
-        operationId: Handle returned by start_report.
-    """
+def get_report_result(
+    operationId: Annotated[str, Field(description="Handle returned by start_report.")],
+) -> str:
+    """Fetch the result of a previously started report. Returns status 'running' until it completes."""
     if operationId not in _results:
         return json.dumps({"operationId": operationId, "status": "unknown"})
     report = _results[operationId]
