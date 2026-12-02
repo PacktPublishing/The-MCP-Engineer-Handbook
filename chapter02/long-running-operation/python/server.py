@@ -7,10 +7,11 @@ import secrets
 import threading
 import time
 from dataclasses import dataclass
+from typing import Annotated
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 server = MCPServer(name="long-running-operation", version="0.1.0")
 
@@ -113,7 +114,9 @@ def _start_operation(kind: str, input: str, result_template: str) -> Operation:
     "returned operation ID; do not poll more than once every 2 seconds.",
     structured_output=False,
 )
-def start_data_processing(dataset: str) -> str:
+def start_data_processing(
+    dataset: Annotated[str, Field(description="Name of the dataset to process.")],
+) -> str:
     op = _start_operation(
         "data_processing",
         dataset,
@@ -135,7 +138,9 @@ def start_data_processing(dataset: str) -> str:
     "returned operation ID; do not poll more than once every 2 seconds.",
     structured_output=False,
 )
-def start_search(query: str) -> str:
+def start_search(
+    query: Annotated[str, Field(description="Search query text.")],
+) -> str:
     op = _start_operation(
         "search",
         query,
@@ -156,7 +161,12 @@ def start_search(query: str) -> str:
     "'completed', and includes the result once completed. If still running, wait at least "
     "2 seconds before checking again.",
 )
-def check_operation_status(operationId: str) -> OperationStatus:
+def check_operation_status(
+    operationId: Annotated[
+        str,
+        Field(description="Operation ID returned by start_data_processing or start_search."),
+    ],
+) -> OperationStatus:
     with _lock:
         _prune()
         op = _operations.get(operationId)
