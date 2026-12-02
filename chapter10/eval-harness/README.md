@@ -12,7 +12,7 @@ The paired-pipe wiring here exercises the whole protocol stack but not the HTTP 
 
 ## The in-memory transport APIs (verified, both SDKs)
 
-**C# (`ModelContextProtocol` 2.3.0)** — there is no dedicated "in-memory transport" type; the seam is the *stream* transport pair, wired to two `System.IO.Pipelines.Pipe` instances (one per direction):
+**C# (`ModelContextProtocol` 2.4.0)** — there is no dedicated "in-memory transport" type; the seam is the *stream* transport pair, wired to two `System.IO.Pipelines.Pipe` instances (one per direction):
 
 ```csharp
 var clientToServer = new Pipe();
