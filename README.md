@@ -10,7 +10,7 @@ Most samples come in C#, Python and TypeScript. The book prints one of them, mar
 |---|---|---|
 | .NET SDK | 10 | C# samples |
 | [uv](https://docs.astral.sh/uv/) | current | Python samples (each project pins its own interpreter, 3.12 or later) |
-| Node.js | 24 LTS (20 or later for the TypeScript samples alone) | TypeScript samples, the MCP Inspector (needs 22.19 or later) and the everything server (needs 24) |
+| Node.js | 24 LTS (20 or later for the TypeScript samples alone) | TypeScript samples, the MCP Inspector (2.19.0 needs 24.22.1 or later on the 24 line, or 22.23.4 or later on the 22 line) and the everything server (needs 24) |
 | [Ollama](https://ollama.com) | current | `chapter01/client` (`ollama pull qwen3:1.7b`) |
 
 A few samples call a hosted model and need an API key. Their READMEs say which and how to set it.
@@ -26,13 +26,19 @@ A few samples call a hosted model and need an API key. Their READMEs say which a
    cd typescript && npm ci && npm run build && npm start
    ```
 
-3. To explore a server interactively, use the MCP Inspector, the version shown in the book:
+3. To explore a server interactively, use the MCP Inspector:
 
    ```
-   npx @modelcontextprotocol/inspector@2.11.0
+   npx @modelcontextprotocol/inspector@2.19.0
    ```
 
    Add the server with **Add Servers** > **Add manually**, using the same command you'd run it with, then open the server's **Settings** and set **Protocol Era** to **Auto** before you connect. The Inspector defaults to the legacy 2025-11-25 handshake, so without this step you won't see the 2026-07-28 protocol the samples are written for.
+
+   The book prints `@2.11.0`, and its figures show that version. Use 2.19.0 instead, even with your own servers: the steps above are the same, though some screens may look different from the figures. 2.11.0 is affected by several security advisories, all fixed by 2.19.0, including:
+
+   - [GHSA-vcc9-3xgm-p9v4](https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-vcc9-3xgm-p9v4): a malicious web page open in your browser while the Inspector runs could steal its API token and stored OAuth tokens.
+   - [GHSA-q978-78c7-phqw](https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-q978-78c7-phqw): a remote MCP server could run code on your machine, on Windows and WSL.
+   - [GHSA-6977-jcvm-w66h](https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-6977-jcvm-w66h): an untrusted MCP App could call tools its server had marked as not callable from the app.
 
 ## Working with a coding agent
 
