@@ -29,13 +29,13 @@ Requests without an `Origin` header (the C# client, `curl`) pass, and so do requ
 
 ## Tested with
 
-.NET SDK 10.0.101, Node.js 22.20.0, uv 0.5.9 (Python 3.12.8, pinned by `.python-version`), on 2026-10-21. Packages, pinned exactly in each project:
+.NET SDK 10.0.101, Node.js 22.20.0, uv 0.5.9 (Python 3.12.8, pinned by `.python-version`), on 2026-10-21; TypeScript again on 2026-12-17, on Node.js 20.16.0 and 22.20.0. Packages, pinned exactly in each project:
 
 | Language | Packages |
 |---|---|
 | C# | `ModelContextProtocol.AspNetCore` 2.4.0 (net10.0) |
 | Python | `mcp` 2.3.0 |
-| TypeScript | `@modelcontextprotocol/server` 2.3.1, `@modelcontextprotocol/node` 2.1.1, TypeScript 7.0.2 |
+| TypeScript | `@modelcontextprotocol/server` 2.5.0, `@modelcontextprotocol/node` 2.1.2, TypeScript 7.0.2 |
 
 ## Smoke test (HTTP)
 
