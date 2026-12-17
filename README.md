@@ -112,7 +112,7 @@ Versions are pinned exactly. Every project was rebuilt and smoke-tested on these
 
 Exceptions and extras:
 - C# projects that reference Microsoft.Extensions.AI packages directly pin 10.11.0, the version `ModelContextProtocol` 2.4.0 depends on (an older direct pin fails restore with NU1605).
-- `chapter01/http-server` (TypeScript) uses `@modelcontextprotocol/node` 2.1.1 for the Node HTTP adapter.
+- `chapter01/http-server` (TypeScript) is the exception to the 2.3.1 pin: it uses `@modelcontextprotocol/server` 2.5.0, with `@modelcontextprotocol/node` 2.1.2 for the Node HTTP adapter. The reason is under [Why these versions](#why-these-versions).
 - `chapter07/health-dashboard` pins `@modelcontextprotocol/ext-apps` 2.0.3.
 - `chapter12/agent-as-mcp` pins Microsoft Agent Framework to a git commit, because the latest release on PyPI still requires the v1 `mcp` package. Its README has the details.
 
@@ -139,7 +139,7 @@ All three SDKs moved past their GA releases to clear security advisories. Sample
 - **Transitive dependencies:** the lockfiles were refreshed on 2026-12-02 to pick up patched releases.
   - Every Python lockfile has `opentelemetry-api` 1.45.3 ([GHSA-xcq7-p3pf-p88h](https://github.com/advisories/GHSA-xcq7-p3pf-p88h), [GHSA-mf5v-w3w3-f6cg](https://github.com/advisories/GHSA-mf5v-w3w3-f6cg)).
   - The TypeScript lockfiles have `zod` 4.6.7 ([GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)) and `cross-spawn` 7.1.2 ([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), Windows only).
-  - `chapter01/http-server` (TypeScript) has `hono` 4.13.18 and `@hono/node-server` 1.19.19. Releases of `@hono/node-server` before 2.1.3 are still affected by [GHSA-rmxm-3fg6-px4f](https://github.com/advisories/GHSA-rmxm-3fg6-px4f), which is in `serveStatic`; the sample doesn't use it. The 2.x line needs `@modelcontextprotocol/node` 2.1.2, which requires the 2.4 TypeScript SDK.
+  - `chapter01/http-server` (TypeScript) has `hono` 4.13.18 and, since 2026-12-17, `@hono/node-server` 2.1.13. Releases of `@hono/node-server` from 1.19.10 up to 2.1.3 are affected by [GHSA-rmxm-3fg6-px4f](https://github.com/advisories/GHSA-rmxm-3fg6-px4f), which is in `serveStatic`; the sample doesn't use it. The 2.x line needs `@modelcontextprotocol/node` 2.1.2, which requires `@modelcontextprotocol/server` 2.4.0 or later, so this sample is ahead of the other TypeScript samples.
 
 Since 2.3.0, a TypeScript `McpServer` serves one connection at a time, so a server object shared across HTTP requests or sessions now fails instead of serving them. The samples create a server per connection by passing a factory to `serveStdio` or `createMcpHandler`; do the same in code you copy from them.
 
