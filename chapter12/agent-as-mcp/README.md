@@ -47,7 +47,7 @@ uv sync
 OPENAI_API_KEY=... uv run python server.py     # optionally OPENAI_MODEL=... (default gpt-4.1-mini)
 ```
 
-Connect with the MCP Inspector (`npx @modelcontextprotocol/inspector`, STDIO,
+Connect with the MCP Inspector (use the version pinned in the [quickstart](../../README.md#getting-started), STDIO,
 command `uv`, args `run python server.py`, cwd `python/`) — or smoke it raw. Handshake-less:
 each request carries the client envelope in `_meta`:
 

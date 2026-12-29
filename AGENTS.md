@@ -87,7 +87,7 @@ Build it, run it and read what it serves. A server that compiles can still serve
 python3 bonus/tool-review/mcp-tool-review/scripts/tool_surface.py stdio -- <command that starts the server>
 ```
 
-The script prints the negotiated protocol version and a row per tool: description length, parameters without a description, nesting depth and annotations. Add `--call 'tool_name={"arg": "value"}'` before `stdio` to call a tool and see the result, or the error, as a model would get it. It needs only Python 3.9. The MCP Inspector (`npx @modelcontextprotocol/inspector@2.11.0`) does the same interactively; set **Protocol Era** to **Auto** in the server's settings, because it defaults to the legacy handshake.
+The script prints the negotiated protocol version and a row per tool: description length, parameters without a description, nesting depth and annotations. Add `--call 'tool_name={"arg": "value"}'` before `stdio` to call a tool and see the result, or the error, as a model would get it. It needs only Python 3.9. The MCP Inspector (use the version pinned in the [quickstart](README.md#getting-started)) does the same interactively; set **Protocol Era** to **Auto** in the server's settings, because it defaults to the legacy handshake.
 
 To review a server's tools for how well a model can use them, follow `bonus/tool-review/mcp-tool-review/SKILL.md`.
 
