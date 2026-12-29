@@ -2,7 +2,7 @@
 
 Companion sample for **Chapter 1, §1.7 (Your First MCP Connection)** — the minimal stdio MCP server the chapter builds after exploring the everything server: one `echo` tool (`message`, optional `uppercase`). The C# project matches the printed extract; Python and TypeScript are the ports §1.7 points to ("you'll find the commands for those samples in the README file").
 
-Connect from the MCP Inspector (`npx @modelcontextprotocol/inspector`) by selecting the **STDIO** transport and entering one of the commands below — the command *is* the connection: the client starts the server as a child process, and on the modern protocol there is no handshake to perform.
+Connect from the MCP Inspector (use the version pinned in the [quickstart](../../README.md#getting-started)) by selecting the **STDIO** transport and entering one of the commands below — the command *is* the connection: the client starts the server as a child process, and on the modern protocol there is no handshake to perform.
 
 Note the logging setup in the C# project: on stdio, standard output belongs to the protocol, so anything the server wants to say must land on `stderr`.
 
